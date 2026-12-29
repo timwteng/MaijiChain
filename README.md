@@ -22,8 +22,11 @@ the reviewed specification in [`docs/`](docs/).
 ## What makes it interesting
 
 - **Provably minimal settlement.** Minimising transfers is NP-hard in general, but for at most 20 unsettled members a
-  subset dynamic program solves it exactly in milliseconds. In random 11-person groups with NT$50 amounts, the common
-  greedy heuristic was suboptimal half the time. Larger inputs fall back to greedy, and the reply says so.
+  subset dynamic program solves it exactly in milliseconds. A property test checks it against a brute-force oracle on
+  **1,500 generated balance sheets** every time the suite runs
+  ([`NettingTests`](tests/Maijichain.Domain.Tests/NettingTests.cs)). In **2,000 simulated 11-member groups** with NT$50
+  amounts, the common greedy heuristic needed extra transfers in **1,009** of them, 1,167 extra transfers in total
+  ([test report](docs/test-report.md#additional-verification)). Larger inputs fall back to greedy, and the reply says so.
 - **Fair rounding.** NT$100 ÷ 3 still gives 34/33/33, but who gets the extra dollar rotates per expense, using a hash of
   the expense ID. The usual "lowest ID pays" rule cost one simulated member NT$2,711 more than another over 3,000 expenses.
 - **One event, one effect.** Signed webhooks are fsynced to an inbox before the 200 response. De-duplication by
